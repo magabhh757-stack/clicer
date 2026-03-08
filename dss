@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кликер с изображением 34.jpg</title>
+    <style>
+        body {
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background: linear-gradient(135deg, #2c0303 0%, #1a0101 100%);
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Анимированные частицы фона */
+body::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 50%, rgba(255, 0, 0, 0.1) 0%, transparent 50%);
+    animation: pulse 4s ease-in-out infinite;
+}
+
+.container {
+    text-align: center;
+    background: rgba(0, 0, 0, 0.85);
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.3),
+                inset 0 0 20px rgba(255, 0, 0, 0.2);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 0, 0, 0.3);
+    transform: translateY(0);
+    animation: float 6s ease-in-out infinite;
+    position: relative;
+    z-index: 1;
+}
+
+h1 {
+    color: #ff0000;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(255, 0, 0, 0.5),
+                 0 0 20px rgba(255, 0, 0, 0.3);
+    letter-spacing: 2px;
+    animation: flicker 3s infinite;
+}
+
+.score {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #ff0000;
+    margin: 20px 0;
+    text-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+    background: linear-gradient(45deg, #ff0000, #8b0000);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: glow 2s ease-in-out infinite;
+    position: relative;
+}
+
+.score::after {
+    content: attr(data-value);
+    position: absolute;
+    left: 0;
+    top: 0;
+    filter: blur(8px);
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.clicker-image {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.5),
+                0 5px 15px rgba(0, 0, 0, 0.5);
+    border: 2px solid #8b0000;
+    filter: brightness(0.9) saturate(1.2);
+    animation: borderPulse 2s infinite;
+}
+
+.clicker-image:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.8),
+                0 0 40px rgba(255, 0, 0, 0.4);
+    border-color: #ff0000;
+    filter: brightness(1.1) saturate(1.5);
+}
+
+.clicker-image:active {
+    transform: scale(0.92);
+    box-shadow: 0 0 50px rgba(255, 0, 0, 1);
+    transition: all 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Эффект пульсации при клике */
+.clicker-image.clicked {
+    animation: clickPulse 0.3s ease-out;
+}
+
+.reset-button {
+    margin-top: 20px;
+    padding: 12px 35px;
+    font-size: 1.2rem;
+    background: linear-gradient(45deg, #8b0000, #330000);
+    color: white;
+    border: 1px solid #ff0000;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: bold;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+}
+
+.reset-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 0, 0, 0.4), transparent);
+    transition: left 0.5s ease;
+}
+
+.reset-button:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(45deg, #a00000, #440000);
+    box-shadow: 0 5px 25px rgba(255, 0, 0, 0.6),
+                0 0 30px rgba(255, 0, 0, 0.4);
+    border-color: #ff4444;
+}
+
+.reset-button:hover::before {
+    left: 100%;
+}
+
+.reset-button:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 15px rgba(255, 0, 0, 0.4);
+}
+
+/* Ключевые кадры анимаций */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.1);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes flicker {
+    0%, 100% {
+        opacity: 1;
+        text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+    }
+    33% {
+        opacity: 0.9;
+        text-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+    }
+    66% {
+        opacity: 1;
+        text-shadow: 0 0 5px rgba(255, 0, 0, 0.3);
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        filter: brightness(1);
+        text-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+    }
+    50% {
+        filter: brightness(1.3);
+        text-shadow: 0 0 30px rgba(255, 0, 0, 1),
+                     0 0 40px rgba(255, 0, 0, 0.5);
+    }
+}
+
+@keyframes borderPulse {
+    0%, 100% {
+        border-color: #8b0000;
+        box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+    }
+    50% {
+        border-color: #ff0000;
+        box-shadow: 0 0 35px rgba(255, 0, 0, 0.8);
+    }
+}
+
+@keyframes clickPulse {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 50px rgba(255, 0, 0, 1);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 70px rgba(255, 0, 0, 0.9);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 30px rgba(255, 0, 0, 0.6);
+    }
+}
+
+/* Анимация для счета при изменении */
+.score-update {
+    animation: numberPop 0.3s ease-out;
+}
+
+@keyframes numberPop {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.3);
+        color: #ff4444;
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Декоративные элементы */
+.container::before,
+.container::after {
+    content: '';
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, rgba(255,0,0,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.container::before {
+    top: -30px;
+    left: -30px;
+    animation: moveParticle 8s infinite;
+}
+
+.container::after {
+    bottom: -30px;
+    right: -30px;
+    animation: moveParticle 8s infinite reverse;
+}
+
+@keyframes moveParticle {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+    25% {
+        transform: translate(20px, -20px) scale(1.2);
+    }
+    50% {
+        transform: translate(0, -40px) scale(0.8);
+    }
+    75% {
+        transform: translate(-20px, -20px) scale(1.1);
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🍪 Кликер</h1>
+        <div class="score" id="score">0</div>
+        <img 
+            src="34.jpg" 
+            alt="Кликер" 
+            class="clicker-image" 
+            id="clickerImage"
+            onclick="incrementScore()"
+        >
+        <br>
+        <button class="reset-button" onclick="resetScore()">Сбросить счёт</button>
+    </div>
+
+    <script>
+        let score = 0;
+        const scoreElement = document.getElementById('score');
+        const clickerImage = document.getElementById('clickerImage');
+
+        function incrementScore() {
+            score++;
+            scoreElement.textContent = score;
+            
+            // Добавляем небольшую анимацию при клике
+            clickerImage.style.transform = 'scale(0.9)';
+            setTimeout(() => {
+                clickerImage.style.transform = 'scale(1)';
+            }, 100);
+        }
+
+        function resetScore() {
+            score = 0;
+            scoreElement.textContent = score;
+        }
+
+        // Добавляем поддержку касаний для мобильных устройств
+        clickerImage.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            incrementScore();
+        });
+    </script>
+</body>
+</html>
